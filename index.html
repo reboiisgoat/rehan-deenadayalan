@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rehan Deenadayalan</title>
+<meta name="claude:search" content="Personal portfolio website of a second-year Computer Science student at Dublin City University. Covers quantum computing work, hackathons, projects, course coverage, how he studies with Claude, cricket and leadership, and interests. Styled in Sri Lankan maroon, saffron and green with a moonstone-inspired ring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* Plan: a single dark world in Sri Lankan flag colours. Maroon and leaf-green bands alternate; saffron is the one loud band.
+   The moonstone ring (temple doorstep motif) is the one bold graphic. Young Serif for display, Hanken Grotesk for text. */
+:root{
+  --maroon:#5a0f26;
+  --maroon-deep:#3b0a19;
+  --leaf:#0f5a49;
+  --leaf-deep:#093a2f;
+  --saffron:#f4a622;
+  --gold:#e9c768;
+  --cream:#f8ecd8;
+  --cream-dim:#d9c9ae;
+  --line:rgba(248,236,216,.2);
+  --display:"Young Serif",Georgia,"Times New Roman",serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip;max-width:100%;margin:0;background:var(--maroon-deep);color:var(--cream);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--saffron)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{scroll-margin-top:56px}
+.eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px}
+.sec{padding:72px 0}
+@media (max-width:600px){.sec{padding:48px 0}.card{padding:18px}.wrap{padding:0 18px}body{font-size:1rem}}
+.sec h2{font-size:clamp(1.9rem,5vw,2.9rem);margin-bottom:18px}
+.lede{max-width:62ch;color:var(--cream-dim);font-size:1.12rem}
+.bg-maroon{background:var(--maroon)}
+.bg-deep{background:var(--maroon-deep)}
+.bg-leaf{background:var(--leaf)}
+.bg-leafdeep{background:var(--leaf-deep)}
+.petals{height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M14 1l6 6-6 6-6-6z' fill='none' stroke='%23e9c768' stroke-width='1.2'/%3E%3Ccircle cx='0' cy='7' r='1.6' fill='%23f4a622'/%3E%3C/svg%3E") repeat-x center;opacity:.75}
+.card,.hero .wrap>*,.cols>*,.layout>*{min-width:0}
+.card{border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:16px;padding:22px}
+.grid{display:grid;gap:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:rgba(59,10,25,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.nav nav{flex:1 1 auto;min-width:0}
+.nav .mark{font-family:var(--display);font-size:1.15rem;color:var(--saffron);text-decoration:none;flex:none}
+.nav ul{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px!important;display:flex;gap:6px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav ul::-webkit-scrollbar{display:none}
+.nav li a{display:block;padding:12px 14px;color:var(--cream);text-decoration:none;font-size:.9rem;font-weight:500;white-space:nowrap;border-radius:999px}
+.nav li a:hover{background:rgba(248,236,216,.1)}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="#top">RD</a>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#quantum">Quantum</a></li>
+      <li><a href="#hackathons">Hackathons</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#course">Course</a></li>
+      <li><a href="#study">How I study</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#beyond">Beyond code</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<style>
+.hero{background:radial-gradient(900px 500px at 85% 20%,rgba(244,166,34,.16),transparent 60%),linear-gradient(180deg,var(--maroon) 0%,var(--maroon-deep) 100%);padding:56px 0 64px}
+.hero .wrap{display:grid;gap:36px;align-items:center}
+@media (min-width:820px){.hero .wrap{grid-template-columns:1.15fr .85fr}}
+.hero h1{font-size:clamp(2.7rem,9vw,5.4rem);margin-bottom:18px}
+.hero h1 span{color:var(--saffron)}
+.hero .lede{margin-bottom:26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem}
+.btn.primary{background:var(--saffron);color:var(--maroon-deep)}
+.btn.primary:hover{background:var(--gold)}
+.btn.ghost{border:1.5px solid var(--cream-dim);color:var(--cream)}
+.btn.ghost:hover{background:rgba(248,236,216,.1)}
+.moon{width:min(100%,420px);margin:0 auto;display:block}
+@media (max-width:819px){.moon{order:-1;width:min(62vw,250px)}.hero{padding-top:28px}.btns .btn{flex:1 1 100%;text-align:center;padding:15px 22px}}
+.moon .spin{transform-origin:0 0;animation:turn 180s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips li{list-style:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--cream-dim)}
+.chips{padding:0}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Computer Science · Dublin City University</p>
+      <h1>Rehan <span>Deenadayalan</span></h1>
+      <p class="lede">Second-year Computer Science student, IBM Qiskit Advocate, hackathon builder, and founder of my school's cricket club. I like hard problems, good teams and shipping things people can use.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://www.linkedin.com/in/rehan-deenadayalan-041734378">Connect on LinkedIn</a>
+        <a class="btn ghost" href="#hackathons">See what I've built</a>
+      </div>
+      <ul class="chips" aria-label="Focus areas">
+        <li>Quantum computing</li><li>Software</li><li>Hackathons</li><li>Leadership</li>
+      </ul>
+    </div>
+    <svg class="moon" viewBox="0 0 400 400" role="img" aria-label="A circular carved ring inspired by the Sri Lankan moonstone, with lotus petals around the initials RD">
+      <defs>
+        <path id="petalA" d="M0,-188 C13,-173 13,-157 0,-142 C-13,-157 -13,-173 0,-188Z"/>
+        <path id="petalB" d="M0,-126 C9,-116 9,-104 0,-94 C-9,-104 -9,-116 0,-126Z"/>
+      </defs>
+      <circle cx="200" cy="200" r="194" fill="none" stroke="#f4a622" stroke-width="2.5"/>
+      <g transform="translate(200 200)" fill="rgba(244,166,34,.12)" stroke="#e9c768" stroke-width="1.6"><g class="spin">
+        <use href="#petalA"/><use href="#petalA" transform="rotate(30)"/><use href="#petalA" transform="rotate(60)"/><use href="#petalA" transform="rotate(90)"/><use href="#petalA" transform="rotate(120)"/><use href="#petalA" transform="rotate(150)"/><use href="#petalA" transform="rotate(180)"/><use href="#petalA" transform="rotate(210)"/><use href="#petalA" transform="rotate(240)"/><use href="#petalA" transform="rotate(270)"/><use href="#petalA" transform="rotate(300)"/><use href="#petalA" transform="rotate(330)"/>
+        <use href="#petalB" transform="rotate(15)"/><use href="#petalB" transform="rotate(45)"/><use href="#petalB" transform="rotate(75)"/><use href="#petalB" transform="rotate(105)"/><use href="#petalB" transform="rotate(135)"/><use href="#petalB" transform="rotate(165)"/><use href="#petalB" transform="rotate(195)"/><use href="#petalB" transform="rotate(225)"/><use href="#petalB" transform="rotate(255)"/><use href="#petalB" transform="rotate(285)"/><use href="#petalB" transform="rotate(315)"/><use href="#petalB" transform="rotate(345)"/>
+      </g></g>
+      <circle cx="200" cy="200" r="136" fill="none" stroke="#f8ecd8" stroke-opacity=".7" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11"/>
+      <circle cx="200" cy="200" r="86" fill="none" stroke="#e9c768" stroke-width="1.6"/>
+      <circle cx="200" cy="200" r="76" fill="none" stroke="#f4a622" stroke-width="9" stroke-dasharray="7 5" opacity=".9"/>
+      <circle cx="200" cy="200" r="62" fill="#0f5a49" stroke="#e9c768" stroke-width="1.6"/>
+      <text x="200" y="213" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="40" fill="#f8ecd8">RD</text>
+    </svg>
+  </div>
+</section>
+
+<style>
+.strip{background:var(--saffron);color:var(--maroon-deep)}
+.strip ul{list-style:none;margin:0;padding:26px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media (min-width:760px){.strip ul{grid-template-columns:repeat(4,1fr)}}
+.strip strong{display:block;font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1}
+.strip span{display:block;margin-top:6px;font-size:.92rem;font-weight:600;line-height:1.3}
+</style>
+<section class="strip" aria-label="Highlights">
+  <div class="wrap"><ul>
+    <li><strong>1st</strong><span>class honours in first year</span></li>
+    <li><strong id="hackcount">4</strong><span>hackathons and counting</span></li>
+    <li><strong>10,000+</strong><span>reel views grown from zero at NASA Space Apps</span></li>
+    <li><strong>Qiskit</strong><span>IBM Qiskit Advocate, accepted 2026</span></li>
+  </ul></div>
+</section>
+
+<style>
+.about .cols{display:grid;gap:28px}
+@media (min-width:820px){.about .cols{grid-template-columns:1.2fr 1fr;gap:48px}}
+.about p+p{margin-top:14px}
+.swatches{display:flex;gap:10px;margin-top:18px}
+.swatches i{display:block;width:44px;height:44px;border-radius:50%;border:2px solid rgba(248,236,216,.4)}
+.about .note{color:var(--cream-dim);font-size:.98rem}
+</style>
+<section class="sec bg-leafdeep about" id="about">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h2>From Carlow to Dublin, with Sri Lanka in the colours</h2>
+    <div class="cols">
+      <div>
+        <p>I'm a second-year Computer Science student at DCU. I started with Python and web projects at school, and in college that grew into quantum computing, hackathons and building products with teams.</p>
+        <p>I like being the person who turns a vague idea into something that works. At hackathons that has meant shaping a product, testing it for real and running the social media. On the cricket pitch it meant starting a club and captaining it.</p>
+      </div>
+      <div class="card">
+        <p><strong>Why these colours?</strong></p>
+        <p class="note" style="margin-top:8px">Maroon, saffron, leaf green and gold are the colours of Sri Lanka's flag, and I wanted this site to honour that side of my heritage. The ring at the top is inspired by the moonstone, the carved stone step at the entrance of old Sri Lankan temples. I've also spent festival weekends in Kilkenny selling at a Sri Lankan street food stall.</p>
+        <div class="swatches" aria-hidden="true"><i style="background:#5a0f26"></i><i style="background:#f4a622"></i><i style="background:#0f5a49"></i><i style="background:#e9c768"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="petals" aria-hidden="true"></div>
+
+<style>
+.qgrid{display:grid;gap:16px;margin-top:28px}
+@media (min-width:820px){.qgrid{grid-template-columns:repeat(3,1fr)}}
+.qgrid h3{font-size:1.35rem;margin-bottom:10px;color:var(--saffron)}
+.qgrid p{color:var(--cream-dim)}
+.steps{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:s}
+@media (min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{counter-increment:s;border-left:3px solid var(--saffron);padding:4px 0 4px 16px}
+.steps li::before{content:counter(s) ".";font-family:var(--display);color:var(--saffron);margin-right:6px}
+.steps b{color:var(--cream)}
+.steps span{display:block;color:var(--cream-dim);font-size:.98rem;margin-top:2px}
+</style>
+<section class="sec bg-maroon" id="quantum">
+  <div class="wrap">
+    <p class="eyebrow">Quantum computing</p>
+    <h2>Making the quantum side of computing practical</h2>
+    <p class="lede">Quantum computers handle some problems very differently from normal ones, and I want to be someone who can actually program them. I work with IBM's Qiskit and keep learning through university lecture series on the side.</p>
+    <div class="qgrid">
+      <div class="card"><h3>IBM Qiskit Advocate</h3><p>I was accepted into IBM's Qiskit Advocate programme in 2026 as a second-year student, joining a community of people who learn, build and teach with Qiskit. I also hold IBM's <a href="https://www.credly.com/badges/5cacf14f-9f8f-40f0-924f-062583e9db07">Basics of Quantum Information badge</a>, covering entanglement, teleportation, superdense coding and the CHSH game.</p></div>
+      <div class="card"><h3>QAOA for Moon landings</h3><p>I designed a quantum approach for choosing candidate Moon landing sites, built on QAOA, the Quantum Approximate Optimization Algorithm. It is planned for future versions of our NASA Space Apps project.</p></div>
+      <div class="card"><h3>Why the maths matters</h3><p>Linear algebra and probability are the language of quantum circuits. My DCU modules in both feed straight into this work.</p></div>
+    </div>
+    <h3 style="margin-top:44px;font-size:1.5rem">QAOA in three steps</h3>
+    <ul class="steps">
+      <li><b>Turn the problem into a score.</b><span>Each possible answer, such as a landing site, gets a cost. Good answers cost less.</span></li>
+      <li><b>Run a circuit that alternates two moves.</b><span>One layer favours low-cost answers and the other keeps exploring, like checking many routes at once.</span></li>
+      <li><b>Let a normal computer tune it.</b><span>It adjusts the circuit's settings over many runs until the best answers are the most likely ones measured.</span></li>
+    </ul>
+  </div>
+</section>
+<div class="petals" aria-hidden="true"></div>
+
+<style>
+.hgrid{display:grid;gap:16px;margin-top:28px}
+@media (min-width:820px){.hgrid{grid-template-columns:1fr 1fr}}
+.hgrid .card{display:flex;flex-direction:column;gap:10px}
+.hgrid .tag{align-self:flex-start;background:var(--saffron);color:var(--maroon-deep);font-weight:700;font-size:.78rem;padding:4px 12px;border-radius:999px}
+.hgrid .tag.plain{background:transparent;border:1px solid var(--line);color:var(--gold)}
+.hgrid h3{font-size:1.45rem}
+.hgrid .where{color:var(--gold);font-size:.92rem;font-weight:600}
+.hgrid p{color:var(--cream-dim)}
+.hgrid .role{color:var(--cream);font-size:.98rem}
+</style>
+<section class="sec bg-leafdeep" id="hackathons">
+  <div class="wrap">
+    <p class="eyebrow">Hackathons</p>
+    <h2>Hackathons I've been to</h2>
+    <p class="lede">I learn fastest under a deadline with a good team. Each one started with a blank page and ended with something we could show.</p>
+    <div class="hgrid">
+      <article class="card hcard">
+        <span class="tag">Athlone Global Nominee</span>
+        <h3>NASA Space Apps Challenge 2026</h3>
+        <p class="where">HackAthlone · TUS Athlone · Team Claude's P.L.A.N.</p>
+        <p>After three days, our team built a tool that lets you stand on the Moon's South Pole using real surface data.</p>
+        <p class="role"><b>My part:</b> I ran the team's social media from zero to 100 Instagram followers, 10,000+ reel views and 600+ story views.</p>
+      </article>
+      <article class="card hcard">
+        <span class="tag plain">8 October 2026</span>
+        <h3>Manus Hackathon</h3>
+        <p class="where">DCU · CAMPAS</p>
+        <p>CAMPAS helps students find the correct classroom, not just the building, with landmark-based directions and recovery when you get lost. It needs no indoor GPS or copied floor plans.</p>
+        <p class="role"><b>My part:</b> product and route verification. I shaped the six core features, then tested the routes in real life.</p>
+      </article>
+      <article class="card hcard">
+        <span class="tag plain">Notion x Dublin AI Week</span>
+        <h3>Find Your Buddy</h3>
+        <p class="where">Student Hackathon · TU Dublin</p>
+        <p>Our idea: no student should miss an experience because they have no one to go with. We built a platform that helps students find someone to attend events and activities with.</p>
+        <p class="role"><b>My part:</b> team member.</p>
+      </article>
+      <article class="card hcard">
+        <span class="tag plain">ElevenLabs Hackathon</span>
+        <h3>Wondr ad</h3>
+        <p class="where">AI voices · GitHub</p>
+        <p>We made an ad for Wondr, an Irish low-calorie, low-sugar sweet brand, telling a story that parodies The Exorcist with jelly sweets and ElevenLabs voices.</p>
+        <p class="role"><b>My part:</b> team member, shipping through GitHub.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<div class="petals" aria-hidden="true"></div>
+
+<style>
+.pgrid{display:grid;gap:16px;margin-top:28px}
+@media (min-width:820px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+.pgrid h3{font-size:1.4rem;margin-bottom:6px}
+.pgrid .stack{font-size:.85rem;color:var(--gold);font-weight:600;margin-bottom:10px}
+.pgrid p{color:var(--cream-dim)}
+.pgrid .big{grid-column:1/-1;border-color:rgba(244,166,34,.55)}
+.pgrid ul{margin:12px 0 0;padding-left:20px;color:var(--cream-dim)}
+.pgrid li+li{margin-top:6px}
+</style>
+<section class="sec bg-maroon" id="projects">
+  <div class="wrap">
+    <p class="eyebrow">Projects</p>
+    <h2>Things I've made</h2>
+    <div class="pgrid">
+      <article class="card big">
+        <h3>Beat Rarity</h3>
+        <p class="stack">Solo build · game, sound, scoring, backend and payments · launched 2026</p>
+        <p>Beat Rarity is a daily beat-making game, like Krillion for beat makers. Everyone in the world gets the same notes each day: drums, 808, melody and a drop. You build a one-bar beat and it is weighed against everyone else's. Put your kick where 90% of people put theirs and you get a light crate. Find a spot almost nobody tried and you get a heavy crate.</p>
+        <ul>
+          <li>A rare note that clashes with its neighbours scores zero, so rare has to still sound good.</li>
+          <li>One puzzle a day, free with no sign-up wall, and a paid club that never buys a better score.</li>
+          <li>The hardest part was deciding what not to build.</li>
+        </ul>
+        <p style="margin-top:18px"><a class="btn primary" href="https://beatrarity.com">Play Beat Rarity</a></p>
+      </article>
+      <article class="card">
+        <h3>AI-Powered Practice Question Generator</h3>
+        <p class="stack">Python</p>
+        <p>A Python app that creates custom study questions from any topic. I built it for my own revision, and it is where my Claude study workflow below began.</p>
+      </article>
+      <article class="card">
+        <h3>Extreme Sports Website</h3>
+        <p class="stack">HTML · CSS · JavaScript</p>
+        <p>A team front-end project where I contributed to design and implementation.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<div class="petals" aria-hidden="true"></div>
+
+<style>
+.mods{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+@media (min-width:700px){.mods{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.mods{grid-template-columns:repeat(3,1fr)}}
+.mods li{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.045)}
+.mods b{display:block;font-family:var(--display);font-weight:400;font-size:1.15rem;color:var(--saffron);margin-bottom:4px}
+.mods span{color:var(--cream-dim);font-size:.97rem}
+</style>
+<section class="sec bg-leafdeep" id="course">
+  <div class="wrap">
+    <p class="eyebrow">Course</p>
+    <h2>BSc Computer Science (Computer Applications), DCU</h2>
+    <p class="lede">Started September 2025, graduating 2029. First year finished with first-class honours. Here is what I've covered so far.</p>
+    <ul class="mods">
+      <li><b>Programming Fundamentals</b><span>Writing and structuring programs from scratch.</span></li>
+      <li><b>Data Structures</b><span>Organising data so programs stay fast and clear.</span></li>
+      <li><b>Software Development</b><span>Building software in a team, from idea to working product.</span></li>
+      <li><b>Linear Algebra</b><span>Vectors and matrices, the maths behind quantum circuits.</span></li>
+      <li><b>Probability and Statistics</b><span>Reasoning about chance, the heart of quantum measurement.</span></li>
+      <li><b>Systems Analysis</b><span>Working out what a system should do before building it.</span></li>
+    </ul>
+    <p class="lede" style="margin-top:22px">Outside lectures: Redbrick (DCU Networking and IT Society) and the DCU Badminton Club.</p>
+  </div>
+</section>
+<div class="petals" aria-hidden="true"></div>
+
+<style>
+.study .layout{display:grid;gap:28px;margin-top:28px}
+@media (min-width:900px){.study .layout{grid-template-columns:1fr 1fr;gap:40px;align-items:start}}
+.loop{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:l}
+.loop li{counter-increment:l;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.loop li::before{content:counter(l);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--saffron);color:var(--maroon-deep);font-family:var(--display);font-size:1.15rem}
+.loop b{display:block;color:var(--cream)}
+.loop span{color:var(--cream-dim);font-size:.98rem}
+.prompt{position:relative}
+.prompt h3{font-size:1.2rem;margin-bottom:10px;color:var(--saffron)}
+.prompt pre{margin:0;white-space:pre-wrap;font:inherit;font-size:.97rem;color:var(--cream);line-height:1.55}
+.prompt button{min-height:44px;margin-top:16px;background:transparent;color:var(--cream);border:1.5px solid var(--cream-dim);border-radius:999px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
+.prompt button:hover{background:rgba(248,236,216,.1)}
+.prompt small{display:block;margin-top:10px;color:var(--cream-dim)}
+</style>
+<section class="sec bg-maroon study" id="study">
+  <div class="wrap">
+    <p class="eyebrow">How I study</p>
+    <h2>Claude as my question generator</h2>
+    <p class="lede">I don't use Claude to hand me answers. I use it to generate hard, exam-style questions, then I try them cold. Writing my own question generator in Python taught me that practising from questions beats rereading notes.</p>
+    <div class="layout">
+      <ol class="loop">
+        <li><div><b>Feed it the syllabus</b><span>Lecture notes, learning outcomes and past papers go in first.</span></div></li>
+        <li><div><b>Ask for questions, not summaries</b><span>I ask for exam-style questions by topic and difficulty, with marks.</span></div></li>
+        <li><div><b>Attempt closed-book</b><span>I answer on paper before looking at anything.</span></div></li>
+        <li><div><b>Get marked and explained</b><span>Claude marks my work and shows where my reasoning broke, not just the right answer.</span></div></li>
+        <li><div><b>Loop on weak spots</b><span>Missed topics come back as new questions until they stick, and they go on my cheat sheet.</span></div></li>
+      </ol>
+      <div class="card prompt">
+        <h3>A prompt template you can steal</h3>
+        <pre id="tpl">I'm studying [module] and my exam is on [date].
+Here are my notes and a past paper: [paste].
+Write 5 exam-style questions on [topic], easy to hard,
+with marks for each. Don't show answers yet.
+After I reply, mark my work, point out exactly where my
+reasoning went wrong, and give me 3 new questions on
+the parts I missed.</pre>
+        <button type="button" id="copybtn">Copy template</button>
+        <small id="copymsg" role="status"></small>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="petals" aria-hidden="true"></div>
+
+<style>
+.lead-grid{display:grid;gap:16px;margin-top:28px}
+@media (min-width:820px){.lead-grid{grid-template-columns:1.25fr 1fr}}
+.lead-grid h3{font-size:1.45rem;margin-bottom:10px;color:var(--saffron)}
+.lead-grid p{color:var(--cream-dim)}
+.lead-grid ul{margin:0;padding-left:20px;color:var(--cream-dim)}
+.lead-grid li+li{margin-top:8px}
+.lead-grid li b{color:var(--cream)}
+</style>
+<section class="sec bg-leafdeep" id="leadership">
+  <div class="wrap">
+    <p class="eyebrow">Sport and leadership</p>
+    <h2>I start things and captain them</h2>
+    <div class="lead-grid">
+      <article class="card">
+        <h3>Cricket</h3>
+        <p>At Presentation College, Carlow, I founded and coached the school's cricket club and served as its captain. Getting a team together meant recruiting players, running practices and keeping everyone turning up.</p>
+      </article>
+      <article class="card">
+        <h3>Leading in other places</h3>
+        <ul>
+          <li><b>Hackathons:</b> product lead at Manus, social media lead at NASA Space Apps.</li>
+          <li><b>School:</b> Basketball Team, Chess Club, Computer Skills Club and Green Schools Initiative.</li>
+          <li><b>College:</b> Redbrick and the DCU Badminton Club.</li>
+          <li><b>Community:</b> helped at local charity fundraising events.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+<div class="petals" aria-hidden="true"></div>
+
+<style>
+.bgrid{display:grid;gap:16px;margin-top:28px}
+@media (min-width:820px){.bgrid{grid-template-columns:repeat(3,1fr)}}
+.bgrid h3{font-size:1.3rem;margin-bottom:8px;color:var(--saffron)}
+.bgrid p{color:var(--cream-dim)}
+</style>
+<section class="sec bg-maroon" id="beyond">
+  <div class="wrap">
+    <p class="eyebrow">Beyond code</p>
+    <h2>Music, chess, fragrances and work</h2>
+    <div class="bgrid">
+      <div class="card"><h3>Music production</h3><p>I make beats in FL Studio, which is where Beat Rarity came from.</p></div>
+      <div class="card"><h3>Chess and fragrances</h3><p>Chess keeps my problem-solving sharp. I also curate a collection of 20+ perfumes and colognes and trade fragrances on a small scale.</p></div>
+      <div class="card"><h3>Working with customers</h3><p>I'm a crew member at McDonald's, and I've worked festival weekends at a Sri Lankan street food stall in Kilkenny. Both taught me to stay calm and friendly at speed.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--saffron);color:var(--maroon-deep);padding:64px 0 48px}
+.contact h2{font-size:clamp(1.9rem,5vw,3rem);margin-bottom:14px}
+.contact p{max-width:56ch;font-size:1.12rem}
+.contact .btns{margin-top:24px}
+.contact .btn.primary{background:var(--maroon-deep);color:var(--cream)}
+.contact .btn.primary:hover{background:var(--maroon)}
+.contact .btn.ghost{border-color:var(--maroon-deep);color:var(--maroon-deep)}
+.contact .btn.ghost:hover{background:rgba(59,10,25,.1)}
+.contact .mail{margin-top:18px;font-weight:600;overflow-wrap:anywhere}
+@media (max-width:600px){.contact .btn{display:block;text-align:center;padding:15px 22px}}
+.contact a:focus-visible{outline-color:var(--maroon-deep)}
+.contact small{display:block;margin-top:36px;font-weight:600;opacity:.8}
+</style>
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>I'm looking for software, quantum and technology internships, and I'm always up for a hackathon team. Send me a message on LinkedIn.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://www.linkedin.com/in/rehan-deenadayalan-041734378">Message me on LinkedIn</a>
+    </div>
+    <p class="mail">Email: rehanmuthusamy57@gmail.com</p>
+    <small>Rehan Deenadayalan · DCU Computer Science · Colours inspired by Sri Lanka</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var hc=document.getElementById('hackcount'),cards=document.querySelectorAll('.hcard');
+  if(hc&&cards.length)hc.textContent=cards.length;
+  var btn=document.getElementById('copybtn'),msg=document.getElementById('copymsg'),tpl=document.getElementById('tpl');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var text=tpl.textContent;
+    function done(ok){msg.textContent=ok?'Copied. Paste it into Claude.':'Could not copy. Select the text and copy it by hand.';}
+    try{
+      navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(false)});
+    }catch(e){done(false)}
+  });
+})();
+</script>
+</body>
+</html>
